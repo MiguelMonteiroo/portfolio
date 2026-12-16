@@ -9,6 +9,8 @@ const EMAIL = "monteiro.miguel9752@gmail.com";
 const GITHUB = "https://github.com/MiguelMonteiroo";
 const LINKEDIN = "https://www.linkedin.com/in/miguel-monteiro-3a3675231/";
 const REMEDIN = "https://remedin-landing.vercel.app";
+const DATASUS_BI = "https://github.com/MiguelMonteiroo/datasus-internacoes-rj-powerbi";
+const BI_IMAGES = ["/images/datasus-comparacao.png", "/images/datasus-perfil-etario.png"];
 
 const copy = {
   en: {
@@ -23,6 +25,18 @@ const copy = {
     projectText: "An Android app in development for medication schedules, dose reminders, and a private local history. Built to keep essential information on the device and make daily routines easier to manage.",
     projectMeta: ["Android app", "In progress", "Local-first"],
     visit: "Visit project",
+    biLabel: "Data project / Power BI",
+    biTitle: "Respiratory admissions in Rio.",
+    biText: "A Power BI report on respiratory hospital admissions in Rio de Janeiro's public health system from 2020 to 2025, with a separate comparison to COVID-19 treatment procedure records. I transformed the datasets in Power Query and used DAX to explore monthly trends and age groups.",
+    biStatValue: "371,313",
+    biStatLabel: "Respiratory admissions, 2020–2025",
+    biMeta: ["Power BI", "Power Query", "DAX", "SIH/SUS"],
+    biVisit: "View on GitHub",
+    biViewsLabel: "Report views",
+    biViews: ["Monthly trends", "Age profile"],
+    biImageAlt: ["Power BI chart comparing monthly respiratory admissions and COVID-19 treatment procedure records in Rio de Janeiro", "Power BI bar chart of respiratory admissions in Rio de Janeiro by age group"],
+    biCaptions: ["SIH/SUS · Mar 2020–May 2022 · Series may overlap", "SIH/SUS · 2020–2025 · Admissions, not unique people"],
+    biOpenImage: "Open report image at full size",
     dataLabel: "Data practice",
     dataTitle: "Making data useful.",
     dataText: "My work with data has grown through production systems: ETL processes, SQL analysis, databases, and observability for high-volume applications.",
@@ -67,6 +81,18 @@ const copy = {
     projectText: "Aplicativo Android em desenvolvimento para organizar medicamentos, lembrar doses e manter um histórico local e privado. Feito para guardar as informações essenciais no aparelho e simplificar a rotina.",
     projectMeta: ["App Android", "Em desenvolvimento", "Local-first"],
     visit: "Visitar projeto",
+    biLabel: "Projeto de dados / Power BI",
+    biTitle: "Internações respiratórias no Rio.",
+    biText: "Relatório em Power BI sobre internações por doenças respiratórias no SUS do Rio de Janeiro entre 2020 e 2025, com uma comparação separada aos registros do procedimento de tratamento da COVID-19. Transformei as bases no Power Query e usei DAX para analisar tendências mensais e faixas etárias.",
+    biStatValue: "371.313",
+    biStatLabel: "Internações respiratórias, 2020–2025",
+    biMeta: ["Power BI", "Power Query", "DAX", "SIH/SUS"],
+    biVisit: "Ver no GitHub",
+    biViewsLabel: "Vistas do relatório",
+    biViews: ["Evolução mensal", "Perfil etário"],
+    biImageAlt: ["Gráfico em Power BI que compara internações respiratórias e registros do procedimento de tratamento da COVID-19 no Rio de Janeiro", "Gráfico de barras em Power BI com internações respiratórias no Rio de Janeiro por faixa etária"],
+    biCaptions: ["SIH/SUS · Mar 2020–mai 2022 · As séries podem se sobrepor", "SIH/SUS · 2020–2025 · Internações, não pessoas únicas"],
+    biOpenImage: "Abrir imagem do relatório em tamanho completo",
     dataLabel: "Prática com dados",
     dataTitle: "Dados que ajudam a decidir.",
     dataText: "Minha experiência com dados vem de sistemas em produção: processos ETL, análise com SQL, bancos de dados e observabilidade em aplicações de alto volume.",
@@ -138,6 +164,7 @@ export function App() {
   const [language, setLanguage] = useState("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
+  const [biView, setBiView] = useState(0);
   const t = copy[language];
   useReveal(language);
   useEffect(() => { document.documentElement.lang = language === "pt" ? "pt-BR" : "en"; }, [language]);
@@ -196,6 +223,47 @@ export function App() {
       <section className="project-section page-section" id="work" aria-labelledby="work-title">
         <div className="project-heading reveal"><SectionLabel>{t.projectLabel}</SectionLabel><h2 id="work-title">{t.projectTitle}</h2><p>{t.projectText}</p><div className="project-tags">{t.projectMeta.map(tag => <span key={tag}>{tag}</span>)}</div><a className="text-action" href={REMEDIN} target="_blank" rel="noreferrer">{t.visit}<ArrowUpRight size={19} /></a></div>
         <div className="project-art reveal"><div className="project-art-paper" /><span className="project-art-stamp">IN<br />PROGRESS</span><div className="phone-frame"><img src="/images/remedin-home.png" alt={t.screenshot} /></div></div>
+      </section>
+
+      <section className="bi-section page-section" id="bi-project" aria-labelledby="bi-title">
+        <div className="bi-heading reveal">
+          <SectionLabel>{t.biLabel}</SectionLabel>
+          <h2 id="bi-title">{t.biTitle}</h2>
+          <p>{t.biText}</p>
+          <div className="bi-stat"><strong>{t.biStatValue}</strong><span>{t.biStatLabel}</span></div>
+          <div className="project-tags">{t.biMeta.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <a className="text-action" href={DATASUS_BI} target="_blank" rel="noreferrer">{t.biVisit}<ArrowUpRight size={19} /></a>
+        </div>
+        <div className="bi-report reveal">
+          <div className="bi-report-bar">
+            <div className="bi-tabs" role="tablist" aria-label={t.biViewsLabel}>
+              {t.biViews.map((label, index) => <button
+                key={index}
+                id={`bi-tab-${index}`}
+                type="button"
+                role="tab"
+                aria-controls="bi-panel"
+                aria-selected={biView === index}
+                tabIndex={biView === index ? 0 : -1}
+                onClick={() => setBiView(index)}
+                onKeyDown={event => {
+                  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                  event.preventDefault();
+                  const next = event.key === "ArrowRight" ? (index + 1) % BI_IMAGES.length : (index + BI_IMAGES.length - 1) % BI_IMAGES.length;
+                  setBiView(next);
+                  document.getElementById(`bi-tab-${next}`).focus();
+                }}
+              >{label}</button>)}
+            </div>
+            <a className="bi-open-image" href={BI_IMAGES[biView]} target="_blank" rel="noreferrer" aria-label={t.biOpenImage} title={t.biOpenImage}><ArrowUpRight size={19} /></a>
+          </div>
+          <div className="bi-panel" id="bi-panel" role="tabpanel" aria-labelledby={`bi-tab-${biView}`} tabIndex={0}>
+            <a href={BI_IMAGES[biView]} target="_blank" rel="noreferrer" aria-label={t.biOpenImage}>
+              <img src={BI_IMAGES[biView]} alt={t.biImageAlt[biView]} />
+            </a>
+          </div>
+          <p className="bi-caption">{t.biCaptions[biView]}</p>
+        </div>
       </section>
 
       <section className="data-section page-section" id="data" aria-labelledby="data-title">
