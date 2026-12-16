@@ -269,7 +269,7 @@ export function App() {
       <section className="data-section page-section" id="data" aria-labelledby="data-title">
         <div className="data-top">
           <div className="data-lead reveal"><SectionLabel>{t.dataLabel}</SectionLabel><h2 id="data-title">{t.dataTitle}</h2><p>{t.dataText}</p><p className="data-note">{t.dataNote}</p></div>
-          <img className="data-art reveal" src="/images/data-texture.png" alt="" loading="lazy" />
+          <img className="data-art" src="/images/data-texture.png" alt="" loading="lazy" />
         </div>
         <div className="data-entries">{t.dataItems.map(([title, description]) => <article className="data-entry" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
